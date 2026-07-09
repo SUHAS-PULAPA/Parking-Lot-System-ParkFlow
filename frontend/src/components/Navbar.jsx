@@ -32,7 +32,7 @@ const Navbar = () => {
     <header className="navbar glass-panel">
       <div className="brand-section">
         <div className="brand-logo">
-            <img src="https://res.cloudinary.com/dduwee7qf/image/upload/v1783601100/ChatGPT_Image_Jul_9_2026_06_12_45_PM_1_p4q0do.png" alt="ParkFlow Logo" width="80" height="50" style={{ marginRight: '20px', marginLeft: '20px', borderRadius: '20px' }} />
+            <img src="https://res.cloudinary.com/dduwee7qf/image/upload/v1783601100/ChatGPT_Image_Jul_9_2026_06_12_45_PM_1_p4q0do.png" alt="ParkFlow Logo" width="80" height="50" style={{ marginRight: '40px', marginLeft: '20px', borderRadius: '10px' }} />
         </div>
         <div>
           <h1 className="brand-title">ParkFlow</h1>
