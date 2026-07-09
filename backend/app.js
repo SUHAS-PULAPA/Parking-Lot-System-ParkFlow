@@ -9,7 +9,10 @@ const app = express();
 
 // Security and utility middleware
 app.use(helmet());
-app.use(cors());
+// app.use(cors());
+app.use(cors({
+    origin: "https://parking-lot-system-park-flow-git-main-suhas-pulapas-projects.vercel.app/"
+}));
 app.use(morgan('dev'));
 app.use(express.json());
 
