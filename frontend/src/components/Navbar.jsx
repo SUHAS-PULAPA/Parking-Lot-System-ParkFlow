@@ -1,0 +1,55 @@
+import React, { useState, useEffect } from 'react';
+import { FaSquareParking } from 'react-icons/fa6';
+
+const Navbar = () => {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatDate = (date) => {
+    return date.toLocaleDateString('en-IN', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  };
+
+  const formatTime = (date) => {
+    return date.toLocaleTimeString('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  };
+
+  return (
+    <header className="navbar glass-panel">
+      <div className="brand-section">
+        <div className="brand-logo">
+          <FaSquareParking />
+        </div>
+        <div>
+          <h1 className="brand-title">ParkFlow</h1>
+          <p className="brand-subtitle">Smart Parking Systems</p>
+        </div>
+      </div>
+      <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+        <span style={{ fontSize: '14px', fontWeight: '700', color: '#fff' }}>
+          {formatTime(time)}
+        </span>
+        <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
+          {formatDate(time)}
+        </span>
+      </div>
+    </header>
+  );
+};
+
+export default Navbar;

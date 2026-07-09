@@ -1,0 +1,142 @@
+{
+  "info": {
+    "_postman_id": "8b5f3a09-7d8b-4a5f-9e2c-e16543b578cb",
+    "name": "Parking Lot System",
+    "description": "API collection for verifying full-stack Parking Lot System backend endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Slot Availability",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/slots",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "slots"
+          ]
+        },
+        "description": "Fetch available and total counts of slots for bike, car, and truck."
+      },
+      "response": []
+    },
+    {
+      "name": "Park Vehicle",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleNumber\": \"KA01AB1234\",\n  \"vehicleType\": \"car\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/park",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "park"
+          ]
+        },
+        "description": "Park a vehicle. Checks duplicate status and returns a sequential Ticket ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Parked Vehicles List",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/parked",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "parked"
+          ]
+        },
+        "description": "Fetch array of currently parked vehicles."
+      },
+      "response": []
+    },
+    {
+      "name": "Exit Vehicle (by Ticket ID)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ticketId\": \"TKT-1001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/exit",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "exit"
+          ]
+        },
+        "description": "Check out a vehicle using its Ticket ID. Releases slot and returns invoice."
+      },
+      "response": []
+    },
+    {
+      "name": "Exit Vehicle (by Vehicle Number)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleNumber\": \"KA01AB1234\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/exit",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "exit"
+          ]
+        },
+        "description": "Check out a vehicle using its Vehicle License Plate Number."
+      },
+      "response": []
+    }
+  ]
+}
