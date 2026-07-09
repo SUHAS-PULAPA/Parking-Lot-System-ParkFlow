@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { FaSquareParking } from 'react-icons/fa6';
 
 const Navbar = () => {
   const [time, setTime] = useState(new Date());
@@ -33,7 +32,7 @@ const Navbar = () => {
     <header className="navbar glass-panel">
       <div className="brand-section">
         <div className="brand-logo">
-          <FaSquareParking />
+          <img src="https://res.cloudinary.com/dduwee7qf/image/upload/v1783601100/ChatGPT_Image_Jul_9_2026_06_12_45_PM_1_p4q0do.png" alt="ParkFlow Logo" />
         </div>
         <div>
           <h1 className="brand-title">ParkFlow</h1>
